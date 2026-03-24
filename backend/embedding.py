@@ -3,6 +3,7 @@ import numpy as np
 from sklearn.decomposition import PCA
 import nltk
 import random
+import pandas as pd
 
 def get_embeddings(word_list: list[str], model: str = "nomic-embed-text-v2-moe") -> np.ndarray:
     
@@ -28,6 +29,15 @@ def get_embeddings(word_list: list[str], model: str = "nomic-embed-text-v2-moe")
     
     except Exception as e:
         print(f"Error caught: {e}")
+        
+    df =  pd.DataFrame({
+        "x": embedding_3d[:,0],
+        "y": embedding_3d[:,1],
+        "z": embedding_3d[:,2],
+        "word": word_list
+    })
+    return df
+    
 
 def main():
     # word = input("Enter the word to embed: ")
